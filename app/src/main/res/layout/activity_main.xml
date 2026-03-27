@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:gravity="center_horizontal"
+    android:background="#2C3E50"
+    tools:context=".MainActivity">
+
+    <!-- En-tête de l'application -->
+    <TextView
+        android:id="@+id/appTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Moniteur de Transactions Déchiffrées"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#ECF0F1"
+        android:layout_marginBottom="20dp"
+        android:paddingTop="10dp"/>
+
+    <!-- Sous-titre -->
+    <TextView
+        android:id="@+id/latestTransactionLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dernières Transactions Déchiffrées :"
+        android:textSize="16sp"
+        android:textStyle="italic"
+        android:textColor="#BDC3C7"
+        android:layout_marginBottom="15dp"/>
+
+    <!-- Section des statistiques -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/rounded_background"
+        android:padding="12dp"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Statistiques"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#ECF0F1"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/statsSuccess"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Réussies: 0"
+            android:textColor="#2ECC71"/>
+
+        <TextView
+            android:id="@+id/statsRefunded"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Remboursées: 0"
+            android:textColor="#F39C12"/>
+            
+        <TextView
+            android:id="@+id/statsGains"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gains (Frais): 0 FCFA"
+            android:textColor="#3498DB"
+            android:textStyle="bold"/>
+
+        <!-- Boutons de filtre -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:gravity="center">
+            <Button android:id="@+id/btnDay" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Jour"/>
+            <Button android:id="@+id/btnWeek" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Semaine"/>
+            <Button android:id="@+id/btnMonth" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Mois"/>
+            <Button android:id="@+id/btnYear" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Année"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Zone de défilement pour les transactions -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/rounded_background"
+        android:padding="12dp"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false">
+
+        <!-- CORRECTION: LinearLayout au lieu de TextView -->
+        <LinearLayout
+            android:id="@+id/transactionsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:divider="@drawable/divider"
+            android:showDividers="middle" />
+
+    </ScrollView>
+
+    <!-- Pied de page informatif -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔍 Surveillance active - Transactions en temps réel"
+        android:textSize="12sp"
+        android:textColor="#7F8C8D"
+        android:gravity="center"
+        android:layout_marginTop="10dp"
+        android:padding="8dp"/>
+
+</LinearLayout>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ALL</string>
+    <string name="accessibility_service_description">Service pour remplir automatiquement le PIN Mobile Money</string>
+    <string name="ussd_service_description">Service to read USSD dialogs</string>
+</resources>
